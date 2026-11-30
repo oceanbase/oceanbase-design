@@ -86,6 +86,8 @@
 
 默认展示位置为距视窗顶部100px，水平方向居中显示；宽度默认为520px，最小宽度为380px、最大宽度1200px；高度可支持自适应内容高度和定高两种模式。
 
+弹窗默认距视窗顶部 100px；`scrollMode` 默认为 `outside`，即内容超出视窗高度时不封顶，由整层滚动，与 antd 保持一致。设置 `scrollMode="inside"` 后，内容超出视窗高度时高度封顶，底部保留 24px 间距，内容区滚动；视口高度不超过 640px 的矮屏下，顶部距离自动收窄为 24px。设置 `centered` 后改为垂直居中，上下间距均分。也可通过 `ConfigProvider` 的 `modal.scrollMode` 全局配置。
+
 ![](https://mdn.alipayobjects.com/oceanbase_design/afts/img/M0ArSq4rtskAAAAAAAAAAAAADv3-AQBr/original)
 
 ## 数据录入对话框

@@ -17,6 +17,7 @@ markdown: |
 - 🆕 Modal adds `extra` prop for bottom extra content.
 - 🆕 Modal adds `document` prop for document link next to title.
 - 🆕 New `Modal.Progress` component for async or long-running tasks.
+- 🆕 New `scrollMode` prop to set how the modal scrolls when the content is taller than the viewport: `inside` caps the height and scrolls the content area, `outside` leaves the height uncapped and scrolls the whole overlay (default). It can also be configured globally via `ConfigProvider` `modal.scrollMode`.
 - 🆕 `Modal.method()` static method supports ConfigProvider global config.
 
 ## Code Examples
@@ -28,7 +29,7 @@ markdown: |
 <code src="./demo/document.tsx" title="Document Link" description="Show document link icon next to title via `document` prop."></code>
 <code src="./demo/extra.tsx" title="Bottom Extra Content" description="Set via `extra` prop."></code>
 <code src="./demo/form.tsx" title="Form"></code>
-<code src="./demo/scroll.tsx" title="Content Scroll" description="Limit max height and enable scroll."></code>
+<code src="./demo/over-height.tsx" title="Content Scroll" description="When the content exceeds the viewport height, the page scrolls by default; set `scrollMode=&quot;inside&quot;` to scroll the content area instead."></code>
 <code src="./demo/progress.tsx" title="Progress Modal" description="For async or long-running tasks."></code>
 <code src="./demo/progress-with-loading.tsx" title="Progress Modal without Percentage" description="Shows loading when progress is unknown."></code>
 <code src="./demo/static-function.tsx" title="Static Method" description="Supports ConfigProvider global config."></code>
@@ -41,6 +42,7 @@ markdown: |
 | :-- | :-- | :-- | :-- | :-- |
 | destroyOnClose | Destroy child elements when Modal closes | boolean | true | 0.3.1 |
 | document | Document link; supports string, function, or custom icon | string \| React.MouseEventHandler\<HTMLAnchorElement\> \| React.ReactNode | - | - |
+| scrollMode | How the modal scrolls when the content is taller than the viewport: `inside` caps the height and scrolls the content area, `outside` leaves the height uncapped and scrolls the whole overlay. Can be configured globally via `ConfigProvider` `modal.scrollMode` | 'inside' \| 'outside' | 'outside' | - |
 
 - More API see antd Modal docs: https://ant.design/components/modal-cn#api
 

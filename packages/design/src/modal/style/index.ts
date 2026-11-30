@@ -4,25 +4,89 @@ import { genStyleHooks } from '../../_util/genComponentStyleHook';
 
 export type ModalToken = FullToken<'Modal'>;
 
+/**
+ * Emit `vh` before `dvh` so browsers without `dvh` keep the `vh` fallback,
+ * while mobile browsers follow the visible viewport instead of jumping when
+ * the address bar shows or hides.
+ */
+const viewportMaxHeight = (offset: number) => ({
+  _multi_value_: true as const,
+  value: [`calc(100vh - ${offset}px)`, `calc(100dvh - ${offset}px)`],
+});
+
 export const genModalStyle: GenerateStyle<ModalToken> = (token: ModalToken): CSSObject => {
-  const {
-    antCls,
-    iconCls,
-    componentCls,
-    marginLG,
-    fontSizeHeading5,
-    lineHeightHeading5,
-    fontSizeHeading3,
-    colorSplit,
-    calc,
-  } = token;
+  const { antCls, iconCls, componentCls, marginLG, fontSizeHeading3, colorSplit, calc } = token;
+  // Default gap between the viewport top and the modal.
   const top = 100;
-  const bottom = 100;
-  const titleHeight = calc(fontSizeHeading5).mul(lineHeightHeading5).equal();
+  // Minimum gap between the modal and the viewport bottom.
+  const viewportGap = token.paddingLG;
+  // Below this viewport height the fixed 100px top gap leaves too little room,
+  // so it shrinks to the bottom gap.
+  const shortScreenHeight = 640;
+  const dialogCls = `${componentCls}:not(${componentCls}-confirm):not(${componentCls}-progress)`;
+  // Opt-in class for `scrollMode="inside"`. The default (`outside`) adds no class, so antd's
+  // overlay scrolling is left untouched.
+  const insideScrollCls = `${componentCls}${componentCls}-scroll-inside`;
+  // cssinjs prepends the style hash to the first selector of every rule, and the hash class
+  // lives on `.ant-modal-root` (not on `.ant-modal-wrap`). Anchor top-level selectors on the
+  // root so the generated `:where(.css-hash).ant-modal-root ...` rules actually match.
+  const rootCls = `${componentCls}-root`;
 
   return {
+    /**
+     * Over-height adaptation, enabled by `scrollMode="inside"` (or `modal.scrollMode`):
+     * 1. the top gap is a constant, so growing content never moves the modal
+     * 2. the bottom gap is reserved by the modal padding
+     * 3. the content is capped by `maxHeight` and the body scrolls, keeping header/footer visible
+     * The default `outside` mode leaves all of this off and lets the whole overlay scroll.
+     */
+    [`${rootCls} ${componentCls}-wrap:not(${componentCls}-centered) ${insideScrollCls}`]: {
+      // The top gap never depends on the content height, so content growth
+      // (validation errors, async data, expanding panels) does not move the modal.
+      top,
+      // Reserve the bottom gap; it is part of the `maxHeight` expression below.
+      paddingBottom: viewportGap,
+    },
+    // The cap shares the same terms as the anchor, so the modal always fits.
+    [`${rootCls} ${componentCls}-wrap:not(${componentCls}-centered) ${insideScrollCls} ${componentCls}-content`]:
+      {
+        maxHeight: viewportMaxHeight(top + viewportGap),
+      },
+    // Centered modals are vertically centered by antd, so both gaps stay equal.
+    [`${rootCls} ${componentCls}-wrap${componentCls}-centered ${insideScrollCls} ${componentCls}-content`]:
+      {
+        maxHeight: viewportMaxHeight(viewportGap * 2),
+      },
+    // Keep this media query after the caps above so the short-screen values win.
+    [`@media (max-height: ${shortScreenHeight}px)`]: {
+      [`${rootCls} ${componentCls}-wrap:not(${componentCls}-centered) ${insideScrollCls}`]: {
+        top: viewportGap,
+        [`${componentCls}-content`]: {
+          maxHeight: viewportMaxHeight(viewportGap * 2),
+        },
+      },
+    },
+    // Keep header and footer visible, and let the body scroll when over height.
+    [`${rootCls} ${insideScrollCls}`]: {
+      [`${componentCls}-content`]: {
+        display: 'flex',
+        flexDirection: 'column',
+      },
+      [`${componentCls}-header`]: {
+        flexShrink: 0,
+      },
+      [`${componentCls}-body`]: {
+        flex: '1 1 auto',
+        // Allow the body to shrink below its content height, so it can scroll.
+        minHeight: 0,
+        overflowY: 'auto',
+      },
+      [`${componentCls}-footer`]: {
+        flexShrink: 0,
+      },
+    },
     /* Modal */
-    [`${componentCls}:not(${componentCls}-confirm):not(${componentCls}-progress)`]: {
+    [`${dialogCls}`]: {
       [`${componentCls}-content`]: {
         paddingBlock: token.padding,
         [`${componentCls}-close`]: {

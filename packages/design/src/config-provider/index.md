@@ -15,6 +15,7 @@ nav:
 - 🆕 新增 `locale.Input.placeholder` 属性，用于配置 Input 的默认 `placeholder`。
 - 🆕 新增 `locale.Card.viewDocument` 属性，用于配置 Card 文档链接的提示文本。
 - 🆕 新增 `table.selectionColumnWidth` 属性，用于配置表格的选择列宽度。
+- 🆕 新增 `modal.scrollMode` 属性，用于全局配置 Modal 内容超出视口高度时的滚动方式：`inside` 高度封顶、内容区滚动，`outside` 高度不封顶、整层滚动。
 - 🆕 新增 `styleProviderProps` 属性，一般用于配置 [StyleProvider](https://github.com/ant-design/cssinjs#styleprovider) 的 `hashPriority` 和 `transformers` 属性实现样式降级，来兼容 Chrome 88 以下的低版本浏览器，详见 [antd v5 样式兼容说明](https://ant-design.antgroup.com/docs/react/compatible-style-cn)。
 - 🆕 新增 `appProps` 属性，用于配置内嵌的 [App 组件属性](https://ant-design.antgroup.com/components/app-cn#app)。
 - 🆕 按 `locale` 自动调整排版：导出 `defaultTheme`（标准，14px）与 `compactTheme`（紧凑，Inter 字体 + 13px）；默认随语言生效，也可通过 `theme={defaultTheme}` / `theme={compactTheme}` 手动覆盖。`compactTheme` 为 locale 排版 preset，与 `theme.isCompact`（间距算法）无关。
@@ -168,6 +169,7 @@ CSS 变量模式支持通过 CSS 类实现静态主题切换，无需 JavaScript
 | typography | Typography 全局配置 | `{ copyable?: { hover?: boolean }; className?: string; style?: React.CSSProperties; }` | - | - |
 | spin | Spin 全局配置 | `{ indicator?: ReactNode; className?: string; style?: React.CSSProperties; }` | - | - |
 | table | Table 全局配置 | `{ selectionColumnWidth?: width; className?: string; style?: React.CSSProperties; }` | - | - |
+| modal | Modal 全局配置 | `{ scrollMode?: 'inside' \| 'outside'; classNames?: Record<string, string>; styles?: Record<string, React.CSSProperties>; }` | - | - |
 | styleProviderProps | [StyleProvider 配置](https://github.com/ant-design/cssinjs#styleprovider)，一般用于配置 `hashPriority` 和 `transformers` 属性实现样式降级 | [StyleProviderProps](https://github.com/ant-design/cssinjs/blob/master/src/StyleContext.tsx#L88) | - | - |
 | appProps | 内嵌的 App 组件属性 | [AppProps](https://ant-design.antgroup.com/components/app-cn#app) | - | - |
 | notification | 通知全局配置。仅 `className`、`style`、`closeIcon` 透传给 antd，`duration` 额外支持按类型配置：`number \| { default?, info?, success?, warning?, error?, loading? }` | [NotificationConfig](https://ant.design/components/config-provider-cn#configprovider) \| - | - |

@@ -18,6 +18,14 @@ import useStyle from './style';
 export interface ModalProps extends AntModalProps {
   extra?: React.ReactNode;
   document?: DocumentType;
+  /**
+   * Which container scrolls when the content is taller than the viewport.
+   * - `inside`: cap the height and scroll the content area, keeping header and footer visible
+   * - `outside`: leave the height uncapped and scroll the whole overlay (antd behavior)
+   * Can also be configured globally via `ConfigProvider` `modal.scrollMode`.
+   * @default 'outside'
+   */
+  scrollMode?: 'inside' | 'outside';
 }
 
 const Modal = ({
@@ -25,15 +33,20 @@ const Modal = ({
   extra,
   footer,
   document,
+  scrollMode,
   prefixCls: customizePrefixCls,
   className,
   ...restProps
 }: ModalProps) => {
-  const { getPrefixCls, locale: contextLocale } = useContext<ConfigConsumerProps>(
-    ConfigProvider.ConfigContext
-  );
+  const {
+    getPrefixCls,
+    locale: contextLocale,
+    modal: modalContext,
+  } = useContext<ConfigConsumerProps>(ConfigProvider.ConfigContext);
   const prefixCls = getPrefixCls('modal', customizePrefixCls);
   const [wrapCSSVar] = useStyle(prefixCls);
+
+  const mergedScrollMode = scrollMode ?? modalContext?.scrollMode ?? 'outside';
 
   const viewDocument = contextLocale?.global?.viewDocument;
 
@@ -63,6 +76,7 @@ const Modal = ({
     {
       [`${prefixCls}-no-title`]: !title && !document,
       [`${prefixCls}-no-footer`]: footer === false || footer === null,
+      [`${prefixCls}-scroll-inside`]: mergedScrollMode === 'inside',
     },
     className
   );
