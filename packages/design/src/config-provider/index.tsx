@@ -9,6 +9,7 @@ import type {
   ComponentStyleConfig,
   CardConfig as AntCardConfig,
   TableConfig as AntTableConfig,
+  ModalConfig as AntModalConfig,
 } from 'antd/es/config-provider/context';
 import type { AppProps } from 'antd/es/app';
 import type { PaginationConfig } from 'antd/es/pagination';
@@ -71,6 +72,17 @@ export type TypographyConfig = ComponentStyleConfig & {
   };
 };
 
+export type ModalConfig = AntModalConfig & {
+  /**
+   * Which container scrolls when the content is taller than the viewport.
+   * - `inside`: cap the height and scroll the content area, keeping header and footer visible
+   * - `outside`: leave the height uncapped and scroll the whole overlay
+   * The Modal `scrollMode` prop overrides this config.
+   * @default 'outside'
+   */
+  scrollMode?: 'inside' | 'outside';
+};
+
 /**
  * Pagination config: extends antd `PaginationConfig` by allowing `showTotal` to be `false`
  * to hide the total text. Both Table and Pagination merge it into their pagination.
@@ -87,6 +99,7 @@ export interface ConfigConsumerProps extends AntConfigConsumerProps {
   spin?: SpinConfig;
   table?: TableConfig;
   typography?: TypographyConfig;
+  modal?: ModalConfig;
   /**
    * Keep antd's consumer-side pagination shape (className / style / showSizeChanger) and add
    * the OB-only `showTotal: false` opt-out that both Table and Pagination consume.
@@ -118,6 +131,7 @@ export interface ConfigProviderProps extends AntConfigProviderProps {
   spin?: SpinConfig;
   table?: TableConfig;
   typography?: TypographyConfig;
+  modal?: ModalConfig;
   form?: AntConfigProviderProps['form'] & OBFormConfig;
   // StyleProvider props
   styleProviderProps?: StyleProviderProps;
@@ -159,6 +173,7 @@ const ConfigProvider: ConfigProviderType = ({
   spin,
   table,
   typography,
+  modal,
   tabs,
   styleProviderProps,
   appProps,
@@ -310,6 +325,7 @@ const ConfigProvider: ConfigProviderType = ({
         ) as TableConfig
       }
       typography={merge({}, parentContext.typography, typography)}
+      modal={merge({}, parentContext.modal, modal)}
       tabs={merge({}, parentContext.tabs, tabs)}
       notification={notification === undefined ? undefined : restNotificationConfig}
       theme={resolvedAntTheme}

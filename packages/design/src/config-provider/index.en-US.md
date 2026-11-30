@@ -15,6 +15,7 @@ nav:
 - 🆕 `locale.Input.placeholder` for default Input placeholder.
 - 🆕 `locale.Card.viewDocument` for Card document link text.
 - 🆕 `table.selectionColumnWidth` for table selection column width.
+- 🆕 `modal.scrollMode` to configure globally how a Modal scrolls when the content is taller than the viewport: `inside` caps the height and scrolls the content area, `outside` leaves the height uncapped and scrolls the whole overlay.
 - 🆕 `styleProviderProps` for [StyleProvider](https://github.com/ant-design/cssinjs#styleprovider) config (e.g. `hashPriority`, `transformers`) for style fallback on Chrome < 88. See [antd v5 style compatibility](https://ant-design.antgroup.com/docs/react/compatible-style-cn).
 - 🆕 `appProps` for embedded [App component props](https://ant-design.antgroup.com/components/app-cn#app).
 
@@ -168,6 +169,7 @@ CSS variable mode supports static theme switching via CSS classes, no JavaScript
 | typography | Typography global config | `{ copyable?: { hover?: boolean }; className?: string; style?: React.CSSProperties; }` | - | - |
 | spin | Spin global config | `{ indicator?: ReactNode; className?: string; style?: React.CSSProperties; }` | - | - |
 | table | Table global config | `{ selectionColumnWidth?: width; className?: string; style?: React.CSSProperties; }` | - | - |
+| modal | Modal global config | `{ scrollMode?: 'inside' \| 'outside'; classNames?: Record<string, string>; styles?: Record<string, React.CSSProperties>; }` | - | - |
 | styleProviderProps | [StyleProvider](https://github.com/ant-design/cssinjs#styleprovider) config (e.g. `hashPriority`, `transformers`) for style fallback | [StyleProviderProps](https://github.com/ant-design/cssinjs/blob/master/src/StyleContext.tsx#L88) | - | - |
 | appProps | Embedded App component props | [AppProps](https://ant-design.antgroup.com/components/app-cn#app) | - | - |
 | notification | Notification global config. Only `className`, `style`, and `closeIcon` are forwarded to antd; `duration` also accepts a per-type value: `number \| { default?, info?, success?, warning?, error?, loading? }` | [NotificationConfig](https://ant.design/components/config-provider#configprovider) \| - | - |
