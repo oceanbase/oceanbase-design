@@ -1,0 +1,24 @@
+packages/design/src/alert/__tests__/index.test.tsx
+  s_2585093b7748d9::t_8e8f01fc5cd3f7 1-4,6-23
+  s_2585093b7748d9::t_e801cf761f041b 5
+packages/design/src/alert/index.tsx
+  s_2585093b7748d9::t_c8f651ce5e6f79 4
+  s_2585093b7748d9::t_9c764080476c4d 16
+  s_2585093b7748d9::t_d1115c107aa2b8 30-37,39-49,51-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9e63eb02ff0d467f3107a2bec82387dcd42a1379",
+  "prompts": {},
+  "sessions": {
+    "s_2585093b7748d9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0e670694-8364-46b3-a4a3-a03c9f9424d0",
+        "model": "5998288cf433a589"
+      },
+      "human_author": "dengfuping <fuping.dfp@antgroup.com>"
+    }
+  }
+}
