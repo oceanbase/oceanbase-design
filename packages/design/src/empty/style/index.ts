@@ -7,6 +7,8 @@ export type EmptyToken = FullToken<'Badge'>;
 
 /** Illustration size in horizontal layout. */
 const EMPTY_HORIZONTAL_IMAGE_SIZE = 160;
+/** Maximum width of the description column, keeps the text readable and the horizontal group centered. */
+const EMPTY_DESCRIPTION_MAX_WIDTH = 600;
 /** Minimum text width kept in horizontal layout, it also defines the stacking breakpoint. */
 const EMPTY_HORIZONTAL_DESCRIPTION_MIN_WIDTH = 400;
 /** Horizontal layout hides illustration below this container width. */
@@ -50,7 +52,7 @@ export const genEmptyStyle: GenerateStyle<EmptyToken> = (token: EmptyToken): CSS
           fontSize: token.fontSize,
           lineHeight: token.lineHeight,
           fontWeight: token.fontWeightWeak,
-          maxWidth: 600,
+          maxWidth: EMPTY_DESCRIPTION_MAX_WIDTH,
           margin: '0px auto',
           marginTop: token.marginXXS,
         },
@@ -121,6 +123,10 @@ export const genEmptyStyle: GenerateStyle<EmptyToken> = (token: EmptyToken): CSS
         // preferred width of the text block, it makes the description wrap below the illustration
         // as soon as the container gets narrower than the stacking breakpoint
         flex: `1 1 ${EMPTY_HORIZONTAL_DESCRIPTION_MIN_WIDTH}px`,
+        // without this cap the description would absorb all the remaining width, making
+        // `justify-content: center` a no-op and pinning the illustration to the left edge;
+        // the extra space now stays outside the group so it stays centered on wide screens
+        maxWidth: EMPTY_DESCRIPTION_MAX_WIDTH,
         minWidth: 0,
         textAlign: 'left',
         [`${componentCls}-title`]: {
