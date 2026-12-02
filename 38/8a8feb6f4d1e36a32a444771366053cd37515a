@@ -1,0 +1,21 @@
+docs/design/design-CHANGELOG.md
+  s_423f5e015602a3::t_6f120c61c8ab5c 11-27
+docs/design/design-CHANGELOG.zh-CN.md
+  s_423f5e015602a3::t_ebe12edacfd6ab 11-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "388a8feb6f4d1e36a32a444771366053cd37515a",
+  "prompts": {},
+  "sessions": {
+    "s_423f5e015602a3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9dd9d76c-f36f-4ad5-8170-e07f5619c708",
+        "model": "5998288cf433a589"
+      },
+      "human_author": "dengfuping <fuping.dfp@antgroup.com>"
+    }
+  }
+}
