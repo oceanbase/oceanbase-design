@@ -1,0 +1,21 @@
+packages/design/src/empty/style/index.ts
+  s_4e557abc5b6162::t_70dab9ed19f235 126-129
+  s_4e557abc5b6162::t_3de9aa210f2f62 10-11
+  s_4e557abc5b6162::t_b65614ac65de91 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "481466650b34fad730fb4d729bce4802d3117544",
+  "prompts": {},
+  "sessions": {
+    "s_4e557abc5b6162": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "1ee0397a-9e00-4495-baad-5a3897fb9f7e",
+        "model": "5998288cf433a589"
+      },
+      "human_author": "dengfuping <fuping.dfp@antgroup.com>"
+    }
+  }
+}
