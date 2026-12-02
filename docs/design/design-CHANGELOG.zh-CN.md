@@ -8,6 +8,23 @@ group: 基础组件
 
 ---
 
+## 1.8.0
+
+`2026-12-02`
+
+- Alert
+  - 🆕 支持 `ref`，可通过 `ref` 获取 Alert 实例，与 antd 保持一致。[#1616](https://github.com/oceanbase/oceanbase-design/pull/1616)
+- ConfigProvider
+  - 🆕 新增 `modal.scrollMode` 属性，用于全局配置 Modal 内容超出视口高度时的滚动方式。[#1615](https://github.com/oceanbase/oceanbase-design/pull/1615)
+  - 🆕 `pagination.showTotal` 支持传 `false` 关闭总数文案，并同时作用于 `Pagination` 和 `Table`。[#1614](https://github.com/oceanbase/oceanbase-design/pull/1614)
+- Empty
+  - 🐞 修复横向布局在宽屏下整组内容偏左、未居中的问题。[#1617](https://github.com/oceanbase/oceanbase-design/pull/1617)
+- Modal
+  - 🆕 新增 `scrollMode` 属性，用于设置内容超出视口高度时的滚动方式：`inside` 高度封顶、内容区滚动，`outside` 高度不封顶、整层滚动（默认）。[#1615](https://github.com/oceanbase/oceanbase-design/pull/1615)
+- Pagination
+  - 🆕 默认展示总数文案（跟随语言包，如「共 50 条」）；传入 `showTotal` 时按传入值展示，传入 `showTotal={false}` 则关闭。[#1614](https://github.com/oceanbase/oceanbase-design/pull/1614)
+  - ⭐️ 新增导出类型 `PaginationProps`，`showTotal` 在 antd 基础上额外支持 `false`。[#1614](https://github.com/oceanbase/oceanbase-design/pull/1614)
+
 ## 1.7.1
 
 `2026-11-25`
