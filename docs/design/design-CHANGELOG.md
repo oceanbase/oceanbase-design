@@ -8,6 +8,23 @@ group: General
 
 ---
 
+## 1.8.0
+
+`2026-12-02`
+
+- Alert
+  - 🆕 Support `ref` to get the Alert instance, aligned with antd. [#1616](https://github.com/oceanbase/oceanbase-design/pull/1616)
+- ConfigProvider
+  - 🆕 Added `modal.scrollMode` to configure globally how a modal scrolls when its content is taller than the viewport. [#1615](https://github.com/oceanbase/oceanbase-design/pull/1615)
+  - 🆕 `pagination.showTotal` now accepts `false` to hide the total text and applies to both `Pagination` and `Table`. [#1614](https://github.com/oceanbase/oceanbase-design/pull/1614)
+- Empty
+  - 🐞 Fixed the whole horizontal layout sitting left of center on wide screens. [#1617](https://github.com/oceanbase/oceanbase-design/pull/1617)
+- Modal
+  - 🆕 Added the `scrollMode` prop to set how the modal scrolls when the content is taller than the viewport: `inside` caps the height and scrolls the content area, `outside` leaves the height uncapped and scrolls the whole overlay (default). [#1615](https://github.com/oceanbase/oceanbase-design/pull/1615)
+- Pagination
+  - 🆕 Shows the total text by default (following the locale, e.g. "50 in Total"); a `showTotal` function customizes it and `showTotal={false}` hides it. [#1614](https://github.com/oceanbase/oceanbase-design/pull/1614)
+  - ⭐️ New exported type `PaginationProps`, whose `showTotal` additionally accepts `false` on top of antd. [#1614](https://github.com/oceanbase/oceanbase-design/pull/1614)
+
 ## 1.7.1
 
 `2026-11-25`
